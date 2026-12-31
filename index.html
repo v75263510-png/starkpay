@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StarkPay - Money Moves Beautifully</title>
+<meta name="description" content="StarkPay luxury wallet for transfers, airtime, bills, savings and live exchange rates.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+:root{--emerald:#00c853;--gold:#d4af37;--gold2:#f3d27a;--muted:#a9b8ad}
+html{scroll-behavior:smooth}
+body{background:#020403;color:#fff;min-height:100vh;overflow-x:hidden}
+button,input,select{font:inherit}
+.btn{background:linear-gradient(135deg,#f6dc8d,#c79a2e);color:#171106;border:0;padding:14px 24px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px #d4af3733}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:transparent;border:1px solid #8a6d1f;color:#fff;box-shadow:none}
+.greenBtn{background:linear-gradient(135deg,#00e676,#008f3d);color:#fff}
+input,select{width:100%;padding:13px;margin:7px 0 15px;background:#111b14;color:#fff;border:1px solid #23402d;border-radius:12px}
+a{color:var(--gold);cursor:pointer}
+.logo{font-family:"Playfair Display",serif;font-size:34px;font-weight:700}
+.logo b{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold);font-size:42px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-family:Arial;font-size:10px;letter-spacing:3px;color:var(--gold)}
+.topnav{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#020403f2;backdrop-filter:blur(12px);border-bottom:1px solid #2a2110}
+.links{display:flex;gap:28px;align-items:center}.links a{color:#fff;text-decoration:none}
+.heroLanding{position:relative;padding:70px 6% 55px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;background:radial-gradient(circle at 82% 45%,#064e2b 0,#03150b 28%,#020403 62%),radial-gradient(circle at 0 100%,#063d22,#020403 38%)}
+.heroLanding:before{content:"S";position:absolute;right:-30px;top:20px;font-family:"Playfair Display",serif;font-size:520px;color:transparent;-webkit-text-stroke:1px #d4af3722}
+.pill{display:inline-block;border:1px solid #8a6d1f;color:var(--gold2);padding:10px 18px;border-radius:999px;letter-spacing:2px;font-size:12px}
+.heroLanding h1{font-family:"Playfair Display",serif;font-weight:500;font-size:82px;line-height:.98;margin:28px 0 24px;position:relative;z-index:2}
+.heroLanding h1 em{color:var(--gold2)}
+.heroLanding p{color:#d6ded8;font-size:19px;line-height:1.65;max-width:620px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.social{display:flex;gap:18px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.avatars{display:flex}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:2px solid #020403;margin-left:-10px;background:linear-gradient(135deg,#00c853,#d4af37);color:#071108}
+.avatar:first-child{margin-left:0}
+.stars{color:var(--gold);letter-spacing:2px}
+.phoneWrap{position:relative;min-height:650px;z-index:2}
+.phone{position:absolute;right:45px;top:0;width:min(365px,88vw);background:#050807;border:2px solid #59615c;border-radius:48px;padding:24px;box-shadow:0 35px 80px #000;transform:rotate(1deg)}
+.notch{width:110px;height:24px;background:#000;border-radius:20px;margin:-8px auto 18px}
+.phoneTop{display:flex;justify-content:space-between;align-items:center}
+.profile{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f3d27a,#00c853);display:grid;place-items:center;color:#071108;font-weight:900}
+.walletCard{margin:20px 0;padding:22px;border-radius:24px;background:radial-gradient(circle at 90% 20%,#00a651,#032b18 55%,#020403);border:1px solid #2d7a49;position:relative;overflow:hidden}
+.walletCard:after{content:"S";position:absolute;right:16px;top:2px;font-family:"Playfair Display",serif;font-style:italic;font-size:64px;color:var(--gold)}
+.balance{font-size:42px;font-weight:900;margin:8px 0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.quick div{background:#101713;border:1px solid #26352b;border-radius:18px;padding:16px 4px;font-size:13px}
+.quick b{display:block;font-size:24px;color:var(--gold);margin-bottom:7px}
+.activity{margin-top:22px}.tx{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #1c3526}
+.phoneNav{display:flex;justify-content:space-around;margin-top:18px;color:var(--muted);font-size:12px;text-align:center}
+.plus{width:52px;height:52px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:30px;color:var(--gold);margin-top:-18px;background:#050807}
+.floatCard{position:absolute;z-index:3;background:#0a0f0bd9;border:1px solid #8a6d1f;border-radius:18px;padding:16px 18px;backdrop-filter:blur(10px);box-shadow:0 20px 45px #000}
+.transferFloat{left:0;top:85px}.exchangeFloat{right:0;top:360px}.savingsFloat{left:10px;bottom:35px;width:230px}
+.progress{height:7px;background:#333;border-radius:20px;margin:12px 0;overflow:hidden}.progress div{width:68%;height:100%;background:linear-gradient(90deg,var(--gold),#fff0b3)}
+.bankCard{position:absolute;left:25px;top:275px;width:275px;height:175px;transform:rotate(-13deg);border-radius:22px;padding:24px;background:linear-gradient(140deg,#222,#050505 55%,#3a2c08);border:1px solid #8a6d1f;box-shadow:0 30px 60px #000}
+.chip{width:48px;height:36px;border-radius:8px;background:linear-gradient(135deg,#f3d27a,#9a741f);margin:28px 0 18px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:1px solid #2a2110;border-bottom:1px solid #2a2110;background:#030605}
+.strip div{padding:28px 6%;border-right:1px solid #2a2110}.strip b{color:var(--gold);font-size:28px}
+.section{padding:65px 6%}.section h2{font-family:"Playfair Display",serif;font-size:44px;font-weight:500;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.card{background:linear-gradient(160deg,#0c1710,#050a07);border:1px solid #23402d;border-radius:20px;padding:24px}
+.icon{font-size:32px;margin-bottom:12px}.muted{color:var(--muted);line-height:1.6}
+.green{color:#35f28a}.red{color:#ff6b6b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;text-align:center}
+.stats b{font-size:34px;color:var(--gold)}
+details{background:#0a120d;border:1px solid #23402d;border-radius:14px;padding:18px;margin:12px 0}
+footer{padding:45px 6%;background:#020403;border-top:1px solid #2a2110}
+.footerGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px}
+.footerGrid a{display:block;color:var(--muted);margin:9px 0;text-decoration:none}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.sidebar{background:#050a07;border-right:1px solid #23402d;padding:22px}
+.nav{margin-top:30px;display:grid;gap:8px}
+.nav button{background:none;border:0;color:#dbe7de;text-align:left;padding:13px;border-radius:12px;cursor:pointer}
+.nav button.active,.nav button:hover{background:#0d2b18;border-left:3px solid var(--gold)}
+.premium{margin-top:30px;border:1px solid var(--gold);border-radius:16px;padding:18px;background:#141006}
+main{padding:24px;max-width:1250px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;margin-bottom:20px}
+.badge{background:var(--gold);color:#000;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#03150b,#075c2d 60%,#8a6d1f);border:1px solid #2d7a49;border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.hero:after{content:"S";position:absolute;right:35px;top:0;font-family:"Playfair Display",serif;font-style:italic;font-size:150px;color:#d4af3733}
+canvas{width:100%;height:220px}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top right,#063d22,#020403 50%)}
+.authbox{width:min(1000px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #23402d}
+.big{font-size:34px;font-weight:900}
+.network{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.network button{padding:14px;border-radius:12px;border:1px solid #2d5c3d;background:#111b14;color:#fff;cursor:pointer}
+.network button.selected{border-color:var(--gold);background:#2a2108}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;background:#0a120d;border:1px solid var(--gold);border-radius:18px;padding:20px;box-shadow:0 20px 50px #000}
+.modal{display:none;position:fixed;inset:0;z-index:60;background:#000c;padding:20px;overflow:auto}
+.modalBox{max-width:760px;margin:40px auto;background:#0a120d;border:1px solid var(--gold);border-radius:20px;padding:28px;line-height:1.7}
+.modalBox h3{margin:18px 0 6px;color:var(--gold)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.check input{width:auto;margin-top:4px}
+@media(max-width:900px){
+ .links a{display:none}.heroLanding{grid-template-columns:1fr;padding-top:45px}
+ .heroLanding h1{font-size:54px}.phoneWrap{min-height:620px}
+ .phone{right:50%;transform:translateX(50%) rotate(1deg)}
+ .bankCard{display:none}.transferFloat{left:0;top:20px}.exchangeFloat{right:0;top:390px}.savingsFloat{display:none}
+ .layout{grid-template-columns:1fr}.nav{grid-template-columns:repeat(3,1fr)}.premium{display:none}.balance{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<div id="landing">
+  <nav class="topnav">
+    <div class="logo"><b>S</b> Stark<span>Pay</span></div>
+    <div class="links">
+      <a href="#features">Features</a><a href="#how">How It Works</a><a href="#faq">FAQ</a><a href="#pricing">Pricing</a><a href="#about">About</a>
+      <a onclick="showAuth()">Login</a>
+      <button class="btn" onclick="showAuth()">Get Started →</button>
+    </div>
+  </nav>
+
+  <header class="heroLanding">
+    <div>
+      <span class="pill">✦ LUXURY FINTECH FOR EVERYDAY LIFE</span>
+      <h1>Money moves.<br>StarkPay makes<br><em>it beautiful.</em></h1>
+      <p>Send money, buy airtime, pay bills, save and live exchange rates — all in one sleek, secure wallet built for how you live.</p>
+      <div class="row" style="margin-top:30px">
+        <button class="btn" onclick="showAuth()">Create Free Account →</button>
+        <button class="btn gold" onclick="document.getElementById('how').scrollIntoView()">▶ See How It Works</button>
+      </div>
+      <div class="social">
+        <div class="avatars"><div class="avatar">A</div><div class="avatar">C</div><div class="avatar">B</div><div class="avatar">M</div></div>
+        <div><span class="stars">★★★★★</span> <b>4.9/5</b><br><small class="muted">from 12,000+ happy customers</small></div>
+        <div>🛡️ <b>Bank-level security</b><br><small class="muted">256-bit encryption</small></div>
+      </div>
+    </div>
+
+    <div class="phoneWrap">
+      <div class="floatCard transferFloat"><span class="green">✓</span> <b>Transfer Successful</b><br>₦25,000 to Emeka<br><small class="muted">Just now</small></div>
+
+      <div class="bankCard">
+        <div class="logo" style="font-size:24px"><b style="font-size:30px">S</b> Stark<span>Pay</span></div>
+        <div class="chip"></div>
+        <p>•••• 4582</p><small class="muted">PLATINUM</small>
+      </div>
+
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phoneTop">
+          <div class="logo" style="font-size:22px"><b style="font-size:28px">S</b> Stark<span>Pay</span></div>
+          <div>🔔</div>
+        </div>
+        <div class="phoneTop" style="margin-top:18px">
+          <div><small class="muted">Good evening,</small><h3>Alexandra</h3></div>
+          <div class="profile">A</div>
+        </div>
+        <div class="walletCard">
+          <small>Wallet Balance</small>
+          <div class="balance">₦250,000.00</div>
+          <p>≈ $162.40 USD</p>
+          <p style="margin-top:12px"><span class="badge">₦1,540 / $1</span> <span class="green">↑ Live</span></p>
+        </div>
+        <div class="quick">
+          <div><b>↗</b>Transfer</div><div><b>☎</b>Airtime</div>
+          <div><b>▤</b>Bills</div><div><b>🐷</b>Savings<br><small class="green">+12.5%</small></div>
+        </div>
+        <div class="activity">
+          <div class="phoneTop"><h3>Recent Activity</h3><small style="color:var(--gold)">See all</small></div>
+          <div class="tx"><div>↓ <b>Received from</b><br><small class="muted">Chiamaka O.</small></div><div class="green"><b>+₦50,000.00</b><br><small>Today, 10:24 AM</small></div></div>
+          <div class="tx"><div>⚡ <b>Airtime Purchase</b><br><small class="muted">MTN • 0803 ••• 4567</small></div><div><b>-₦2,000.00</b><br><small class="muted">Today, 9:15 AM</small></div></div>
+        </div>
+        <div class="phoneNav"><span>⌂<br>Home</span><span>▦<br>Payments</span><span class="plus">+</span><span>🐷<br>Savings</span><span>○<br>Profile</span></div>
+      </div>
+
+      <div class="floatCard exchangeFloat">
+        <small class="muted">Live Exchange Rates</small><br><b>USD / NGN</b>
+        <h2 id="landingRate">₦1,540.00</h2>
+        <p class="green">╱╲╱╱╲╱ +0.8%</p>
+      </div>
+
+      <div class="floatCard savingsFloat">
+        <small>✦ Savings Goal</small><h3>Vacation Fund</h3>
+        <div class="progress"><div></div></div>
+        <small>₦136,000 of ₦200,000 &nbsp; 68%</small>
+      </div>
+    </div>
+  </header>
+
+  <section class="strip">
+    <div><b>➤</b><h3>Instant Transfers</h3><p class="muted">Send money in seconds, anytime.</p></div>
+    <div><b>▯</b><h3>Airtime & Bills</h3><p class="muted">Top up and pay with ease.</p></div>
+    <div><b>▥</b><h3>Smart Savings</h3><p class="muted">Grow your money, your way.</p></div>
+    <div><b>◎</b><h3>Live Exchange Rates</h3><p class="muted">Always know the true value.</p></div>
+  </section>
+
+  <section id="features" class="section">
+    <h2>Everything your money needs</h2><p class="muted">One wallet, premium experience.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">⚡</div><h3>Instant Transfer</h3><p class="muted">Send money in seconds.</p></div>
+      <div class="card"><div class="icon">📱</div><h3>Airtime and Data</h3><p class="muted">MTN, Airtel, Glo and 9mobile.</p></div>
+      <div class="card"><div class="icon">🧾</div><h3>Bill Payment</h3><p class="muted">DSTV, GOTV, electricity and internet.</p></div>
+      <div class="card"><div class="icon">💱</div><h3>Live Exchange</h3><p class="muted">USD, GBP and EUR to naira.</p></div>
+      <div class="card"><div class="icon">🐷</div><h3>Smart Savings</h3><p class="muted">Grow your money with discipline.</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>Secure Account</h3><p class="muted">Protected login and transaction history.</p></div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2>How StarkPay works</h2>
+    <div class="grid">
+      <div class="card"><b class="green">01</b><h3>Create account</h3><p class="muted">Register with your name and email.</p></div>
+      <div class="card"><b class="green">02</b><h3>Fund wallet</h3><p class="muted">Add money to your StarkPay balance.</p></div>
+      <div class="card"><b class="green">03</b><h3>Transact</h3><p class="muted">Transfer, pay bills and save anytime.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <h2>Simple pricing</h2>
+    <div class="grid">
+      <div class="card"><h3>Free</h3><p class="big">₦0</p><p class="muted">Wallet, exchange rates and basic transfers.</p></div>
+      <div class="card" style="border-color:var(--gold)"><h3>👑 Premium</h3><p class="big">₦2,500<small>/month</small></p><p class="muted">Higher limits and luxury benefits.</p></div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>Built for how you live</h2>
+    <p class="muted" style="max-width:760px">StarkPay combines everyday Nigerian payments with a calm, luxury experience: black, gold and emerald, clear balances, live rates and savings goals.</p>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>Questions</h2>
+    <details><summary>Is StarkPay free?</summary><p class="muted">Creating an account is free. Fees, if any, will be shown before confirmation.</p></details>
+    <details><summary>Can I check exchange rates?</summary><p class="muted">Yes, USD, GBP and EUR rates load inside your dashboard.</p></details>
+    <details><summary>How do I get support?</summary><p class="muted">Use the support email in the footer.</p></details>
+  </section>
+
+  <footer>
+    <div class="footerGrid">
+      <div><div class="logo"><b>S</b> Stark<span>Pay</span></div><p class="muted">Luxury digital wallet experience.</p></div>
+      <div><h3>Company</h3><a href="#features">Features</a><a href="#how">How It Works</a><a href="#faq">FAQ</a></div>
+      <div><h3>Legal</h3>
+        <a onclick="openPolicy('privacy')">Privacy Policy</a>
+        <a onclick="openPolicy('terms')">Terms of Service</a>
+        <a onclick="openPolicy('cookies')">Cookie Policy</a>
+        <a onclick="openPolicy('refund')">Refund Policy</a>
+      </div>
+      <div><h3>Support</h3><a href="mailto:support@starkpay.com">support@starkpay.com</a><p class="muted">Available 24/7</p></div>
+    </div>
+    <p class="muted" style="margin-top:30px">© 2026 StarkPay. Demo project. No real money is processed on this page.</p>
+  </footer>
+</div>
+
+<div id="auth" class="auth" style="display:none">
+  <div class="authbox">
+    <div class="card">
+      <div class="logo"><b>S</b> Stark<span>Pay</span><small>BLACK • GOLD • EMERALD</small></div>
+      <h1 style="margin:25px 0 12px">Your Trusted Digital Wallet</h1>
+      <p class="muted">✓ Send Money Fast<br>✓ Pay Bills Easily<br>✓ Save for the Future<br>✓ Live Exchange Rates</p><br>
+      <button class="btn gold" onclick="showLanding()">← Back to Home</button>
+    </div>
+    <div class="card">
+      <h2>Login</h2><p class="muted">Welcome back</p>
+      <label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com">
+      <label>Password</label><input id="loginPass" type="password" placeholder="Enter password">
+      <button class="btn" style="width:100%" onclick="login()">Login</button>
+    </div>
+    <div class="card">
+      <h2>Create Account</h2><p class="muted">Join StarkPay today</p>
+      <label>Full Name</label><input id="regName" placeholder="Enter your name">
+      <label>Email</label><input id="regEmail" type="email" placeholder="you@example.com">
+      <label>Phone</label><input id="regPhone" type="tel" placeholder="Enter your phone number">
+      <label>Password</label><input id="regPass" type="password" placeholder="Create password">
+      <label class="check"><input id="agree" type="checkbox"><span>I agree to the <a onclick="openPolicy('terms')">Terms</a>, <a onclick="openPolicy('privacy')">Privacy Policy</a> and <a onclick="openPolicy('cookies')">Cookie Policy</a>.</span></label>
+      <button class="btn" style="width:100%" onclick="register()">Register Account</button>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="layout" style="display:none">
+  <aside class="sidebar">
+    <div class="logo"><b>S</b> Stark<span>Pay</span><small>LUXURY WALLET</small></div>
+    <div class="nav">
+      <button class="active" onclick="showPage('overview',this)">🏠 Overview</button>
+      <button onclick="showPage('transfer',this)">↗ Transfers</button>
+      <button onclick="showPage('airtime',this)">📱 Airtime</button>
+      <button onclick="showPage('bills',this)">🧾 Bills</button>
+      <button onclick="showPage('savings',this)">🐷 Savings</button>
+      <button onclick="showPage('exchange',this)">💱 Exchange</button>
+      <button id="adminBtn" style="display:block" onclick="showPage('admin',this)">👑 Admin</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </div>
+    <div class="premium"><h3>👑 Premium</h3><p class="muted">Higher limits and luxury benefits.</p><br><button class="btn">Upgrade Now</button></div>
+  </aside>
+
+  <main>
+    <div class="top"><div><span class="badge">DEMO</span> <b id="hello">Hello</b><p class="muted">Welcome back to StarkPay</p></div><div>🔔 <b class="green">S</b></div></div>
+
+    <section id="overview" class="page active">
+      <div class="hero"><p>Your Wallet Balance 👁</p><div class="balance" id="balance">₦250,000.00</div><p class="green">↑ +₦5,000 today</p><br>
+        <div class="row"><button class="btn greenBtn" onclick="addMoney()">+ Add Money</button><button class="btn gold" onclick="showPage('transfer')">↗ Send Money</button></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon">↗</div><h3>Transfer</h3><p class="muted">Send Money</p></div>
+        <div class="card"><div class="icon">📱</div><h3>Airtime</h3><p class="muted">Buy Airtime</p></div>
+        <div class="card"><div class="icon">🧾</div><h3>Bills</h3><p class="muted">Pay Bills</p></div>
+        <div class="card"><div class="icon">🐷</div><h3>Savings</h3><p class="muted" id="saveMini">₦75,000 saved</p></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Balance Activity</h3><p class="muted">Last 7 Days</p><canvas id="chart" width="600" height="220"></canvas></div>
+        <div class="card"><h3>Recent Transactions</h3><div id="transactions"></div></div>
+      </div>
+    </section>
+
+    <section id="transfer" class="page"><div class="card">
+      <h2>Transfer Money</h2><p class="muted">Send money to any StarkPay user</p><br>
+      <label>Recipient Email</label><input id="sendEmail" placeholder="Enter email address">
+      <label>Amount (₦)</label><input id="sendAmount" type="number" placeholder="Enter amount">
+      <label>Message Optional</label><input id="sendMsg" placeholder="e.g. Thanks">
+      <button class="btn" style="width:100%" onclick="transfer()">Send Money</button>
+    </div></section>
+
+    <section id="airtime" class="page"><div class="card">
+      <h2>Buy Airtime</h2><p class="muted">Top up any network instantly</p>
+      <div class="network">
+        <button class="selected" onclick="pickNetwork(this)">MTN</button>
+        <button onclick="pickNetwork(this)">Airtel</button>
+        <button onclick="pickNetwork(this)">Glo</button>
+        <button onclick="pickNetwork(this)">9mobile</button>
+      </div>
+      <label>Phone Number</label><input id="phone" placeholder="Enter number">
+      <label>Amount</label><select id="airtimeAmount"><option>100</option><option>200</option><option>500</option><option>1000</option><option>2000</option></select>
+      <button class="btn" style="width:100%" onclick="buyAirtime()">Buy Airtime</button>
+    </div></section>
+
+    <section id="bills" class="page"><div class="card">
+      <h2>Pay Bills</h2><p class="muted">Keep your services active</p><br>
+      <label>Select Service</label><select id="billService"><option>DSTV</option><option>GOTV</option><option>Electricity</option><option>Internet</option></select>
+      <label>Smart Card / Account No</label><input id="billAccount" placeholder="Enter number">
+      <label>Amount</label><input id="billAmount" type="number" placeholder="Enter amount">
+      <button class="btn" style="width:100%" onclick="payBill()">Pay Bill</button>
+    </div></section>
+
+    <section id="savings" class="page"><div class="grid">
+      <div class="card"><div class="icon">🐷</div><h2>Grow your money</h2><p class="muted">With StarkPay Savings</p></div>
+      <div class="card"><p>Your Savings Balance</p><div class="balance" id="savingsBalance">₦75,000</div>
+        <div class="row"><button class="btn" onclick="saveMoney()">Deposit ₦10,000</button><button class="btn gold" onclick="withdrawSavings()">Withdraw ₦10,000</button></div>
+      </div>
+    </div></section>
+
+    <section id="exchange" class="page"><div class="card">
+      <h2>Live Exchange Rate</h2><p class="muted" id="updated">Loading rates...</p>
+      <div class="grid">
+        <div class="card"><h3>🇺🇸 USD to NGN</h3><p class="big green" id="usd">...</p></div>
+        <div class="card"><h3>🇬🇧 GBP to NGN</h3><p class="big green" id="gbp">...</p></div>
+        <div class="card"><h3>🇪🇺 EUR to NGN</h3><p class="big green" id="eur">...</p></div>
+      </div><br>
+      <label>Convert to Naira</label><input id="convertAmount" type="number" value="100">
+      <select id="convertCurrency"><option>USD</option><option>GBP</option><option>EUR</option></select>
+      <button class="btn" style="width:100%" onclick="convert()">Convert</button>
+      <h2 id="convertResult" class="green" style="margin-top:15px">₦0</h2>
+      <small>Rates by <a href="https://www.exchangerate-api.com">ExchangeRate-API</a></small>
+   <div class="card"><h2>Foreign Accounts</h2><p id="foreignBalances" class="big"></p>
+<label>Receive Money (Demo)</label>
+<select id="receiveCurrency"><option>USD</option><option>GBP</option><option>EUR</option></select>
+<input id="receiveAmount" type="number" placeholder="Amount">
+<input id="receiveSender" placeholder="Sender name">
+<button class="btn" style="width:100%" onclick="receiveForeign()">Receive</button>
+<button class="btn" style="width:100%;margin-top:10px" onclick="convertForeign()">Convert to Naira</button></div>
+    </div></section>
+
+    <section id="admin" class="page">
+      <h2>👑 StarkPay Admin Portal</h2>
+      <div class="card">
+<h3>Demo Money Control</h3>
+<p class="muted">Only you fit see this.</p>
+<input id="adminAmount" type="number" placeholder="Amount">
+<select id="adminCurrency">
+<option>NGN</option><option>USD</option><option>EUR</option><option>GBP</option>
+</select>
+<button class="btn" style="width:100%;margin-top:10px" onclick="adminAddMoney()">Add Money</button>
+<button class="btn" style="width:100%;margin-top:10px" onclick="adminUnlimited()">Unlimited Mode</button>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Admin Transfer</h3>
+<input id="adminRecipient" placeholder="Recipient name / email / account">
+<input id="adminSendAmount" type="number" placeholder="Amount">
+<select id="adminSendCurrency">
+<option>NGN</option><option>USD</option><option>EUR</option><option>GBP</option>
+</select>
+<button class="btn" style="width:100%;margin-top:10px" onclick="adminTransfer()">Send</button>
+</div>
+<div class="card" style="margin-top:18px">
+<h3>Registered Users</h3>
+<button class="btn" style="width:100%" onclick="loadAdminUsers()">Load Users</button>
+<div id="adminUsers" style="margin-top:12px"></div>
+</div>
+    </section>
+  </main>
+</div>
+
+<div id="cookieBanner" class="cookie" style="display:none">
+  <h3>🍪 We use cookies</h3>
+  <p class="muted">StarkPay uses essential cookies and local storage to keep you signed in, remember demo wallet data and improve your experience. Read our <a onclick="openPolicy('cookies')">Cookie Policy</a>.</p>
+  <div class="row" style="margin-top:15px">
+    <button class="btn" onclick="setCookies('accepted')">Accept All</button>
+    <button class="btn gold" onclick="setCookies('essential')">Essential Only</button>
+  </div>
+</div>
+
+<div id="policyModal" class="modal">
+  <div class="modalBox">
+    <button class="btn gold" style="float:right" onclick="closePolicy()">Close ✕</button>
+    <div id="policyContent"></div>
+  </div>
+</div>
+
+<script>
+let savedUser=JSON.parse(localStorage.getItem("starkUser")||"null");
+let user=JSON.parse(localStorage.getItem("starkSession")||"null");
+let balance=Number(localStorage.getItem("starkBalance")||250000);
+let savings=Number(localStorage.getItem("starkSavings")||75000);
+let foreign=JSON.parse(localStorage.getItem("starkForeign")||'{"USD":0,"GBP":0,"EUR":0}');
+let oldtx=JSON.parse(localStorage.getItem("starkTx")||'[{"title":"Transfer Sent","sub":"To: Johnson Okafor","amount":-5000},{"title":"Received Money","sub":"From: Chidi Nwosu","amount":10000},{"title":"Bill Payment","sub":"DSTV Subscription","amount":-5500}]');
+let rates={},network="MTN";
+let tx=JSON.parse(localStorage.getItem("starkTx2")||"[]");const policies={
+privacy:`<h2>Privacy Policy</h2><p class="muted">Last updated: 28 December 2026</p><h3>Information we collect</h3><p>StarkPay may collect your name, email, transaction records, device information and support messages.</p><h3>How we use information</h3><p>To provide wallet services, prevent fraud, improve security, answer support and meet legal obligations.</p><h3>Sharing</h3><p>We do not sell personal information. We may share it with payment, identity, security and legal providers where necessary.</p><h3>Your rights</h3><p>Contact support@starkpay.com to request access, correction or deletion, subject to legal record requirements.</p><h3>Demo notice</h3><p>This demo stores data in your browser. Do not enter a real banking password.</p>`,
+terms:`<h2>Terms of Service</h2><p class="muted">Last updated: 28 December 2026</p><h3>Eligibility</h3><p>Provide accurate information and only use StarkPay where legally permitted.</p><h3>Account security</h3><p>Protect your password and device. Report suspected unauthorised access immediately.</p><h3>Transactions</h3><p>Check recipient details before confirming. Fees and limits may apply.</p><h3>Prohibited use</h3><p>No fraud, money laundering, illegal goods or services, or harm to another person.</p><h3>Demo notice</h3><p>This page does not process real money.</p>`,
+cookies:`<h2>Cookie Policy</h2><p class="muted">Last updated: 28 December 2026</p><h3>What cookies do</h3><p>Cookies and local storage remember your session, cookie choice, demo balance, savings and transactions.</p><h3>Essential storage</h3><p>Required for login and basic wallet functions.</p><h3>Optional cookies</h3><p>If accepted, optional cookies may help us understand usage and improve StarkPay.</p><h3>Your choice</h3><p>Accept all, choose essential only, or clear site data in your browser.</p>`,
+refund:`<h2>Refund Policy</h2><p class="muted">Last updated: 28 December 2026</p><h3>Failed transactions</h3><p>Debited failed transactions should be reversed automatically or after investigation.</p><h3>Wrong recipient</h3><p>Completed transfers may not be reversible. Contact support immediately.</p><h3>Airtime and bills</h3><p>Successfully delivered airtime or bills are normally not refundable.</p><h3>Contact</h3><p>Email support@starkpay.com with your transaction reference.</p>`
+};
+
+function openPolicy(name){document.getElementById("policyContent").innerHTML=policies[name];document.getElementById("policyModal").style.display="block"}
+function closePolicy(){document.getElementById("policyModal").style.display="none"}
+function setCookies(choice){
+ localStorage.setItem("starkCookieChoice",choice);
+ document.cookie="starkpay_cookie_choice="+choice+"; max-age=31536000; path=/; SameSite=Lax";
+ document.getElementById("cookieBanner").style.display="none";
+}
+if(!localStorage.getItem("starkCookieChoice"))document.getElementById("cookieBanner").style.display="block";
+
+function showAuth(){document.getElementById("landing").style.display="none";document.getElementById("app").style.display="none";document.getElementById("auth").style.display="grid";window.scrollTo(0,0)}
+function showLanding(){document.getElementById("auth").style.display="none";document.getElementById("app").style.display="none";document.getElementById("landing").style.display="block";window.scrollTo(0,0)}
+function save(){localStorage.setItem("starkBalance",balance);localStorage.setItem("starkSavings",savings);localStorage.setItem("starkTx",JSON.stringify(tx))}
+function render(){
+ document.getElementById("balance").textContent=money(balance);
+ document.getElementById("savingsBalance").textContent=money(savings);
+ document.getElementById("saveMini").textContent=money(savings)+" saved";
+ document.getElementById("transactions").innerHTML=tx.slice(0,6).map(t=>`<div class="tx"><div><b>${t.title}</b><br><small class="muted">${t.sub}</small></div><b class="${t.amount>0?'green':'red'}">${t.amount>0?'+':'-'}${money(t.amount)}</b></div>`).join("");
+ document.getElementById("foreignBalances").textContent="$"+money(foreign.USD)+"  £"+money(foreign.GBP)+"  €"+money(foreign.EUR);
+localStorage.setItem("starkForeign",JSON.stringify(foreign));
+ save();drawChart();
+}
+function receiveForeign(){let a=Number(document.getElementById("receiveAmount").value),c=document.getElementById("receiveCurrency").value,s=document.getElementById("receiveSender").value;if(a<=0)return alert("Enter amount");foreign[c]+=a;addTx("Received "+c,"From "+(s||"Demo sender"),"+"+c+" "+money(a));alert("Demo: You received "+c+" "+money(a))}
+function convertForeign(){let a=Number(document.getElementById("receiveAmount").value),c=document.getElementById("receiveCurrency").value;if(a<=0)return alert("Enter amount");if(a>foreign[c])return alert("Not enough "+c);if(!rates.NGN)return alert("Rate never load yet");let n=a*(rates.NGN/rates[c]);foreign[c]-=a;balance+=n;addTx("Converted "+c,"To Naira","+"+money(n));alert("Converted to ₦"+money(n))}
+function addTx(title,sub,amount){tx.unshift({title,sub,amount});render()}
+function adminAddMoney(){let a=Number(document.getElementById("adminAmount").value),c=document.getElementById("adminCurrency").value;if(!a||a<=0)return alert("Enter amount");if(c==="NGN")balance+=a;else foreign[c]+=a;addTx("Admin credit",c,a);render();alert(a+" "+c+" added to you")}
+function adminUnlimited(){balance=999999999;foreign.USD=999999999;foreign.GBP=999999999;foreign.EUR=999999999;addTx("Unlimited mode","Admin",0);render();alert("Unlimited demo money on")}
+function adminTransfer(){let r=document.getElementById("adminRecipient").value.trim(),a=Number(document.getElementById("adminSendAmount").value),c=document.getElementById("adminSendCurrency").value;if(!r||!a||a<=0)return alert("Enter recipient and amount");if(c==="NGN"){if(balance<a)balance=a;balance-=a}else{if(foreign[c]<a)foreign[c]=a;foreign[c]-=a}addTx("Admin transfer to "+r,c,-a);render();alert(a+" "+c+" sent to "+r)}
+async function loadAdminUsers(){let box=document.getElementById("adminUsers");box.innerHTML="Loading...";try{let r=await fetch(API+"/api/admin/users",{headers:{Authorization:"Bearer "+localStorage.getItem("starkToken")}});let d=await r.json();if(!r.ok)return box.innerHTML=d.message||"Failed";box.innerHTML=d.users.map(u=>`<div style="padding:10px 0;border-bottom:1px solid #ddd"><b>${u.full_name}</b><br>${u.email}<br>${u.phone}<br>Balance: ₦${Number(u.balance).toLocaleString()}</div>`).join("")||"No users yet"}catch(e){box.innerHTML="Network error, try again"}}
+function openApp(){
+ document.getElementById("landing").style.display="none";
+ document.getElementById("auth").style.display="none";
+ document.getElementById("app").style.display="grid";
+ document.getElementById("hello").textContent="Hello, "+user.name+" 👋";
+user.isAdmin=user.email==="v75263510@gmail.com";
+ document.getElementById("adminBtn").style.display=user.isAdmin?"block":"none";
+ render();loadRates();window.scrollTo(0,0);
+}
+const API="https://starkpay-backend.onrender.com";
+async function register(){
+const name=document.getElementById("regName").value.trim(),email=document.getElementById("regEmail").value.trim(),phone=document.getElementById("regPhone").value.trim(),pass=document.getElementById("regPass").value;
+if(!name||!email||!phone||!pass)return alert("Fill all register fields");
+if(!document.getElementById("agree").checked)return alert("Please agree to the Terms");
+try{
+const r=await fetch(API+"/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:name,email,phone,password:pass})});
+const d=await r.json();
+if(!r.ok)return alert(d.message||"Register failed");
+localStorage.setItem("starkToken",d.token);
+user={name:d.user.full_name||d.user.name,email:d.user.email,phone:d.user.phone,isAdmin:false};
+balance=Number(d.user.balance||0);
+localStorage.setItem("starkSession",JSON.stringify(user));openApp();
+}catch(e){alert("Cannot reach server. Wait 50 seconds and try again.")}
+}
+async function login(){
+const email=document.getElementById("loginEmail").value.trim(),pass=document.getElementById("loginPass").value;
+if(!email||!pass)return alert("Fill email and password");
+try{
+const r=await fetch(API+"/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
+const d=await r.json();
+if(!r.ok)return alert(d.message||"Login failed");
+localStorage.setItem("starkToken",d.token);
+user={name:d.user.full_name||d.user.name,email:d.user.email,phone:d.user.phone,isAdmin:false};
+balance=Number(localStorage.getItem("starkBalance")||d.user.balance||0);
+localStorage.setItem("starkSession",JSON.stringify(user));openApp();
+}catch(e){alert("Cannot reach server. Wait 50 seconds and try again.")}
+}
+function money(n){return Number(n||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function logout(){localStorage.removeItem("starkSession");location.reload()}
+function showPage(id,btn){
+ if(id==="admin"&&!user.isAdmin)return alert("Admin only");
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+}
+function spend(amount){if(amount<=0||balance<amount){alert("Amount invalid or balance no reach");return false}balance-=amount;return true}
+function addMoney(){balance+=10000;addTx("Money Added","Demo deposit",10000);alert("₦10,000 added")}
+function transfer(){
+ const email=document.getElementById("sendEmail").value.trim(),amount=Number(document.getElementById("sendAmount").value);
+ if(!email)return alert("Enter recipient email");
+ if(spend(amount)){addTx("Transfer Sent","To: "+email,-amount);alert("Transfer successful")}
+}
+function pickNetwork(btn){network=btn.textContent;document.querySelectorAll(".network button").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected")}
+function buyAirtime(){
+ const phone=document.getElementById("phone").value.trim(),amount=Number(document.getElementById("airtimeAmount").value);
+ if(!phone)return alert("Enter phone number");
+ if(spend(amount)){addTx("Airtime Purchase",network+" • "+phone,-amount);alert("Airtime successful")}
+}
+function payBill(){
+ const service=document.getElementById("billService").value,account=document.getElementById("billAccount").value.trim(),amount=Number(document.getElementById("billAmount").value);
+ if(!account)return alert("Enter account number");
+ if(spend(amount)){addTx("Bill Payment",service+" • "+account,-amount);alert("Bill paid successfully")}
+}
+function saveMoney(){if(spend(10000)){savings+=10000;addTx("Moved to Savings","Savings Pocket",-10000)}}
+function withdrawSavings(){if(savings<10000)return alert("Savings no reach");savings-=10000;balance+=10000;addTx("Withdrawn from Savings","Savings Pocket",10000)}
+async function loadRates(){
+ try{
+  const data=await(await fetch("https://open.er-api.com/v6/latest/USD")).json();
+  rates=data.rates;
+  document.getElementById("landingRate").textContent=money(rates.NGN);
+  document.getElementById("usd").textContent=money(rates.NGN);
+  document.getElementById("gbp").textContent=money(rates.NGN/rates.GBP);
+  document.getElementById("eur").textContent=money(rates.NGN/rates.EUR);
+  document.getElementById("updated").textContent="Updated: "+data.time_last_update_utc;
+  convert();
+ }catch(e){document.getElementById("updated").textContent="Rate no load, check internet"}
+}
+function convert(){
+ if(!rates.NGN)return;
+ const amount=Number(document.getElementById("convertAmount").value||0),currency=document.getElementById("convertCurrency").value;
+ document.getElementById("convertResult").textContent="= "+money(amount*(rates.NGN/rates[currency]));
+}
+function drawChart(){
+ const c=document.getElementById("chart");if(!c)return;
+const x=c.getContext("2d"),data=[120,180,150,220,190,260,240];
+ x.clearRect(0,0,600,220);x.strokeStyle="#00e676";x.lineWidth=4;x.beginPath();
+ data.forEach((v,i)=>{const px=40+i*85,py=200-v;i?x.lineTo(px,py):x.moveTo(px,py)});
+ x.stroke();x.fillStyle="#d4af37";
+ data.forEach((v,i)=>{x.beginPath();x.arc(40+i*85,200-v,6,0,7);x.fill()});
+ x.fillStyle="#fff";["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach((d,i)=>x.fillText(d,28+i*85,218));
+}
+loadRates();
+if(user)openApp();
+setInterval(loadRates,60000);
+</script>
+</body>
+</html>
